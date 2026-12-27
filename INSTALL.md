@@ -22,7 +22,7 @@ For a permanent install, radio flashing and the experiments themselves, see
 
 ## 1. Check first
 
-    python3 --version                                  # we tested 3.12
+    python3 --version                                  # we tested 3.12 and 3.13
     python3 -m venv --help >/dev/null && echo venv ok  # else: sudo apt install python3-venv
     ls -d ~/.reticulum /etc/reticulum ~/.config/reticulum 2>/dev/null   # existing config?
     pgrep -af rnsd                                     # already running?
@@ -165,10 +165,13 @@ Estimate transfer times:
 
 ### On a Farm Hack Box
 
+**Start with [FARMHACKBOX.md](FARMHACKBOX.md).** It has the checks, what each experiment
+needs, and a proposal to show the box's steward before installing anything.
+
 Clone this into its own folder, such as one in your home folder, not into
 `/srv/farmhack`. The [Farmhackbox-peek](https://github.com/FarmHack/Farmhackbox-peek)
 site is static pages and doesn't need changing for any of this. We haven't tested on
-a Farm Hack Box, so run the checks in step 1 there first.
+a real Farm Hack Box.
 
 ## Uninstall
 

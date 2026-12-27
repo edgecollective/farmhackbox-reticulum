@@ -15,6 +15,8 @@ weather, distances, radio settings and versions every time. Unless noted, settin
 | 7 | Ask the gateway | Needs a small program |
 | 8 | Blackout day | After the others |
 
+What each experiment needs installed is in [FARMHACKBOX.md](FARMHACKBOX.md#what-each-experiment-needs).
+
 ## 1. How far does it reach?
 
 **Question:** where does the direct link stop, and does a repeater bring it back?

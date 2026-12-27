@@ -8,7 +8,8 @@ files, messages and pages, whether or not the internet is up.
 - **[Landing page](https://edgecollective.io/farmhackbox-reticulum/)**: the idea, results and experiments
 - **[Transfer planner](https://edgecollective.io/farmhackbox-reticulum/planner.html)**: how long will it take, and how should I send it?
 - **[Setup guide](https://edgecollective.io/farmhackbox-reticulum/setup.html)**: computers, radio firmware and a repeater
-- **[INSTALL.md](INSTALL.md)**: a contained install in one folder, how it interacts with the system, and how to remove it. **AI agents: start here.**
+- **[FARMHACKBOX.md](FARMHACKBOX.md)**: what to install on a Farm Hack Box, and a proposal to show its steward first. **AI agents working on a box: start here.**
+- **[INSTALL.md](INSTALL.md)**: a contained install in one folder on any Linux computer, how it interacts with the system, and how to remove it
 - **[EXPERIMENTS.md](EXPERIMENTS.md)**: steps, what to record, and what counts as success
 
 ```mermaid
