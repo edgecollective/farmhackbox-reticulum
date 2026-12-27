@@ -12,7 +12,7 @@
 <div class="top"><a href="https://edgecollective.io/">Edge Collective</a><a href="index.html" aria-current="page">Farm network</a><a href="planner.html">Transfer planner</a><a href="setup.html">Setup guide</a><a href="https://github.com/edgecollective/farmhackbox-reticulum">GitHub</a></div>
 <header>
   <h1>Experiments using Reticulum with a Farm Hack Box network</h1>
-  <p class="lede">Testing file transfers, messages and shared pages between boxes over WiFi and LoRa radio, with or without internet. Built on <a href="https://reticulum.network/">Reticulum</a>.</p>
+  <p class="lede">Testing file transfers, messages and shared pages between <a href="https://github.com/FarmHack/Farmhackbox-peek">FarmHack Boxes</a> over WiFi and LoRa radio, with or without internet. Built on <a href="https://reticulum.network/">Reticulum</a>.</p>
 </header>
 
 <div class="layout">
@@ -23,7 +23,6 @@
   <li><a href="#experiments">Experiments</a></li>
   <li><a href="#ideas">Ideas to explore</a></li>
   <li><a href="#start">Get started</a></li>
-  <li><a href="#limits">Limits and safety</a></li>
 </ol></nav>
 
 <main>
@@ -127,17 +126,6 @@
 <div class="cmd"><pre><code>scripts/serve_library.sh "Barn box"</code></pre></div>
 </section>
 
-<section id="limits">
-  <h2>Limits and safety</h2>
-  <ul>
-    <li><strong>LoRa is slow and shared.</strong> Only one nearby radio can talk at a time, and each repeater sends everything again.</li>
-    <li><strong>A library is open to anyone who can reach it.</strong> Reticulum encrypts traffic, but that doesn't limit who may ask. Share only what you'd pin to a notice board, unless you set up access lists.</li>
-    <li><strong>Keep the public Reticulum network off the LoRa link at first.</strong> Its background traffic could fill the channel.</li>
-    <li><strong>Don't depend on it for emergencies.</strong> This is an experiment.</li>
-    <li><strong>Use matching versions.</strong> We use Reticulum 1.2.4. The newest, 1.6.2, <a href="https://github.com/edgecollective/farmhackbox-reticulum/blob/main/INSTALL.md">can't talk to it</a>.</li>
-    <li><strong>Check your radio rules.</strong> Frequency, power and airtime limits vary by country.</li>
-  </ul>
-</section>
 </main>
 </div>
 <footer>Last updated 26 December 2026. Farm Hack Box is a <a href="https://farmhack.org/">Farm Hack</a> project.</footer>
