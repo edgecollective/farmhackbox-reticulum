@@ -1,0 +1,3 @@
+Sample file for the library demo. Replace with your own notes.
+
+Compost: check temperature daily, turn when it drops, keep it as damp as a wrung-out sponge.

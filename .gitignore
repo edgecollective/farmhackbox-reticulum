@@ -1,0 +1,6 @@
+.venv/
+rnsconfig/
+nomadconfig*/
+received/
+range-*.csv
+__pycache__/

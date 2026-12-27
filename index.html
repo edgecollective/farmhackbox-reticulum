@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Hack Boxes, connected with Reticulum</title>
+<meta name="description" content="An experiment in linking Farm Hack Boxes across a large farm with WiFi, LoRa radio and the internet, so knowledge keeps moving when the internet doesn't.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html" aria-current="page">Farm network</a><a href="planner.html">Transfer planner</a><a href="setup.html">Setup guide</a><a href="https://github.com/edgecollective/farmhackbox-reticulum">GitHub</a></div>
+<header>
+  <h1>A farm network that outlasts the internet</h1>
+  <p class="lede">A Farm Hack Box keeps knowledge on the farm. This experiment links boxes with <a href="https://reticulum.network/">Reticulum</a>, over WiFi where there is some and LoRa radio where there isn't, so they can share files, messages and pages whether or not the internet is up.</p>
+</header>
+
+<div class="layout">
+<nav aria-label="On this page"><ol>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#works">What works today</a></li>
+  <li><a href="#fits">What fits over radio</a></li>
+  <li><a href="#experiments">Experiments</a></li>
+  <li><a href="#ideas">Ideas to explore</a></li>
+  <li><a href="#start">Get started</a></li>
+  <li><a href="#limits">Limits and safety</a></li>
+</ol></nav>
+
+<main>
+<section id="idea">
+  <h2>The idea</h2>
+  <p>On a large farm, the house may have internet, the barn may have WiFi, and the far field has neither. Reticulum treats all of those as one encrypted network. If the internet drops, only the parts that depended on it stop.</p>
+  <figure>
+    <svg viewBox="0 0 760 390" role="img" aria-label="The house box connects to the internet, which may come and go, and to the barn box by WiFi. By LoRa it reaches a hilltop repeater, which reaches a field shed box and a neighbour's farm. A truck box moves between places.">
+      <rect class="box" x="20" y="18" width="150" height="56" rx="28" stroke-dasharray="6 5"/><text class="t" x="95" y="43" text-anchor="middle">Internet</text><text class="s" x="95" y="61" text-anchor="middle">comes and goes</text>
+      <path class="cut" d="M95 74V130"/>
+      <rect class="box" x="15" y="130" width="160" height="70" rx="10"/><text class="t" x="95" y="160" text-anchor="middle">House box</text><text class="s" x="95" y="180" text-anchor="middle">gateway and library</text>
+      <path class="wifi" d="M95 200V290"/><text class="lw" x="105" y="250">WiFi</text>
+      <rect class="box" x="15" y="290" width="160" height="70" rx="10"/><text class="t" x="95" y="320" text-anchor="middle">Barn box</text><text class="s" x="95" y="340" text-anchor="middle">manuals, POS, forms</text>
+      <rect class="rep" x="295" y="60" width="170" height="70" rx="10"/><text class="t" x="380" y="90" text-anchor="middle">Hilltop repeater</text><text class="s" x="380" y="110" text-anchor="middle">solar, no computer</text>
+      <path class="radio" d="M175 152L295 104"/><text class="lr" x="212" y="112" text-anchor="middle">LoRa</text>
+      <rect class="box" x="585" y="18" width="160" height="70" rx="10"/><text class="t" x="665" y="48" text-anchor="middle">Neighbour's farm</text><text class="s" x="665" y="68" text-anchor="middle">another box</text>
+      <path class="radio" d="M465 84L585 58"/>
+      <rect class="box" x="585" y="160" width="160" height="70" rx="10"/><text class="t" x="665" y="190" text-anchor="middle">Field shed box</text><text class="s" x="665" y="210" text-anchor="middle">LoRa only</text>
+      <path class="radio" d="M465 112L585 184"/>
+      <rect class="box" x="330" y="290" width="160" height="70" rx="10"/><text class="t" x="410" y="320" text-anchor="middle">Truck box</text><text class="s" x="410" y="340" text-anchor="middle">carries big files</text>
+      <path class="wifi" d="M175 325H330" stroke-dasharray="10 6"/><text class="lw" x="252" y="314" text-anchor="middle">WiFi when near</text>
+      <path class="wifi" d="M490 318C600 310 655 285 663 230" stroke-dasharray="10 6"/><text class="lw" x="640" y="318" text-anchor="middle">WiFi when near</text>
+    </svg>
+    <figcaption>A possible farm. So far we've built the pieces at desk scale: two computers, WiFi, LoRa and one repeater.</figcaption>
+  </figure>
+  <p><strong>The rule of thumb:</strong> radio carries what's urgent and small. WiFi, a truck or a pocket carries what's big. Radio also carries the catalogue, so everyone knows what exists and can ask for it.</p>
+</section>
+
+<section id="works">
+  <h2>What works today</h2>
+  <p>Measured on 26 December 2026 between a laptop and a Raspberry Pi, with the radios close together. For the LoRa tests, no WiFi or internet link was available to Reticulum.</p>
+  <div class="table"><table>
+    <thead><tr><th>Test</th><th>Link</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Open a library page</td><td>LoRa</td><td>3.9 s</td></tr>
+      <tr><td>Search the library</td><td>LoRa</td><td>3.7 s</td></tr>
+      <tr><td>Message, each way</td><td>LoRa</td><td>2.9 s and 3.4 s</td></tr>
+      <tr><td>1 KB file</td><td>LoRa</td><td>8.5 s</td></tr>
+      <tr><td>10 KB file</td><td>LoRa</td><td>38 s</td></tr>
+      <tr><td>Pings through a repeater</td><td>LoRa, 2 hops</td><td>6 of 6, usually about 3 s</td></tr>
+      <tr><td>106-byte file</td><td>WiFi</td><td>1.0 s</td></tr>
+    </tbody>
+  </table></div>
+  <p>These are single runs. <strong>We haven't tested range, or anything on a Farm Hack Box itself.</strong></p>
+</section>
+
+<section id="fits">
+  <h2>What fits over radio</h2>
+  <p>We measured the public <a href="https://github.com/FarmHack/Farmhackbox-peek">Farmhackbox-peek</a> site as an example of what a box holds, then estimated one LoRa hop at our settings:</p>
+  <div class="table"><table>
+    <thead><tr><th>Content</th><th>On disk</th><th>Sent, compressed</th><th>Over LoRa</th></tr></thead>
+    <tbody>
+      <tr><td>Explorers page</td><td class="n">34 KB</td><td class="n">8 KB</td><td class="n">32 s</td></tr>
+      <tr><td>CGO page</td><td class="n">186 KB</td><td class="n">46 KB</td><td class="n">3 min</td></tr>
+      <tr><td>Canon page</td><td class="n">260 KB</td><td class="n">69 KB</td><td class="n">4 min</td></tr>
+      <tr><td>One photo</td><td class="n">211 KB</td><td class="n">212 KB</td><td class="n">12 min</td></tr>
+      <tr><td>The whole site</td><td class="n">7.4 MB</td><td class="n">4.5 MB</td><td class="n">about 4 h</td></tr>
+    </tbody>
+  </table></div>
+  <p>So text travels well by radio, and photos need a reason. A whole site could arrive overnight, if nothing else needs the channel. <a href="planner.html">Try your own numbers in the planner.</a></p>
+</section>
+
+<section id="experiments">
+  <h2>Experiments</h2>
+  <p>In rough order, each building on the last. Steps, what to record and what counts as success are in <a href="https://github.com/edgecollective/farmhackbox-reticulum/blob/main/EXPERIMENTS.md">EXPERIMENTS.md</a>.</p>
+
+  <div class="exp"><h3>1. How far does it reach?</h3><p><span class="tag r">LoRa</span><span class="tag">Next up</span></p><p>Walk away from a box while a script pings it, until the signal goes. Add a repeater and see if it comes back.</p></div>
+  <div class="exp"><h3>2. Pull the plug</h3><p><span class="tag">WiFi</span><span class="tag">Internet</span></p><p>Unplug the internet halfway through a file transfer between two boxes. It should finish as if nothing happened.</p></div>
+  <div class="exp"><h3>3. The card catalogue</h3><p><span class="tag r">LoRa</span><span class="tag">Pages</span><span class="tag">Demo works</span></p><p>From the field shed, search the house library, see how long each file would take, and fetch one.</p></div>
+  <div class="exp"><h3>4. Check the planner</h3><p><span class="tag r">LoRa</span><span class="tag">Files</span></p><p>Send 25, 70 and 200 KB files direct and through a repeater, and compare with the estimates. Then correct the formula.</p></div>
+  <div class="exp"><h3>5. The truck run</h3><p><span class="tag">WiFi</span><span class="tag r">LoRa</span></p><p>The field shed asks for a big file by radio. The truck box picks it up in the yard and hands it over by WiFi when it arrives. Compare that with sending it by LoRa.</p></div>
+  <div class="exp"><h3>6. Field phone</h3><p><span class="tag">Messages</span></p><p>Send a message from a phone app to a box beyond WiFi range, with the nearest box passing it on by LoRa.</p></div>
+  <div class="exp"><h3>7. Ask the gateway</h3><p><span class="tag">Internet</span><span class="tag r">LoRa</span></p><p>A box with no internet asks the house box for a forecast or a document. The house box fetches it when it's online and sends back a short version.</p></div>
+  <div class="exp"><h3>8. Blackout day</h3><p><span class="tag">Everything</span></p><p>Turn the internet off for a working day. Do normal jobs using only the farm network, and write down what broke.</p></div>
+</section>
+
+<section id="ideas">
+  <h2>Ideas to explore</h2>
+  <h3>Three sizes of everything</h3>
+  <p>For each document, keep a one-line title, a one-screen summary and the full file. Titles go everywhere by radio, summaries on request, and full files by the best link available.</p>
+  <h3>Send only what changed</h3>
+  <p>Boxes compare short fingerprints of their files and send only the differences. A corrected paragraph could be hundreds of bytes instead of a whole page.</p>
+  <h3>The night shift</h3>
+  <p>Queue larger files for after dark, smallest first, and pause whenever a message needs the channel. At our settings, eight clear hours could move about 8.8 MB.</p>
+  <h3>Wish lists</h3>
+  <p>A box posts what it's looking for. Any box, truck or visitor that has a copy can bring it. Farms can trade libraries without either one being online.</p>
+  <h3>Notes that come home</h3>
+  <p>Fill in an irrigation check or harvest record in the field as a few lines of text. It reaches the house in seconds and becomes part of the farm's own knowledge.</p>
+  <h3>Farm notices</h3>
+  <p>Frost warnings, open gates, a pump that stopped. Each fits in one message, and a sensor or a person could send it.</p>
+</section>
+
+<section id="start">
+  <h2>Get started</h2>
+  <ul>
+    <li><a href="https://github.com/edgecollective/farmhackbox-reticulum/blob/main/INSTALL.md"><strong>Try it in one folder</strong></a>: a contained install, how it interacts with your system, and how to remove it. If you use an AI agent, point it at this file.</li>
+    <li><a href="setup.html"><strong>Full setup guide</strong></a>: Raspberry Pi, laptop or PC, plus radio firmware and a repeater.</li>
+    <li><a href="planner.html"><strong>Transfer planner</strong></a>: times and recommendations.</li>
+  </ul>
+  <p>With two computers connected, this shares a searchable library from one of them:</p>
+<div class="cmd"><pre><code>scripts/serve_library.sh "Barn box"</code></pre></div>
+</section>
+
+<section id="limits">
+  <h2>Limits and safety</h2>
+  <ul>
+    <li><strong>LoRa is slow and shared.</strong> Only one nearby radio can talk at a time, and each repeater sends everything again.</li>
+    <li><strong>A library is open to anyone who can reach it.</strong> Reticulum encrypts traffic, but that doesn't limit who may ask. Share only what you'd pin to a notice board, unless you set up access lists.</li>
+    <li><strong>Keep the public Reticulum network off the LoRa link at first.</strong> Its background traffic could fill the channel.</li>
+    <li><strong>Don't depend on it for emergencies.</strong> This is an experiment.</li>
+    <li><strong>Use matching versions.</strong> We use Reticulum 1.2.4. The newest, 1.6.2, <a href="https://github.com/edgecollective/farmhackbox-reticulum/blob/main/INSTALL.md">can't talk to it</a>.</li>
+    <li><strong>Check your radio rules.</strong> Frequency, power and airtime limits vary by country.</li>
+  </ul>
+</section>
+</main>
+</div>
+<footer>Last updated 26 December 2026. Farm Hack Box is a <a href="https://farmhack.org/">Farm Hack</a> project.</footer>
+</div>
+</body>
+</html>

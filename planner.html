@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer planner: Farm Hack Box and Reticulum</title>
+<meta name="description" content="Estimate how long a file takes over LoRa or WiFi with Reticulum, and how best to send it.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html">Farm network</a><a href="planner.html" aria-current="page">Transfer planner</a><a href="setup.html">Setup guide</a><a href="https://github.com/edgecollective/farmhackbox-reticulum">GitHub</a></div>
+<header>
+  <h1>Transfer planner</h1>
+  <p class="lede">How long will it take, and what's the best way to send it? This page works offline.</p>
+</header>
+<div class="plan">
+  <form onsubmit="return false">
+    <label for="item">What are you sending?</label>
+    <select id="item">
+      <option value="200">Short message (200 bytes)</option>
+      <option value="1000">Field note or form (1 KB)</option>
+      <option value="13000">A small web page, compressed (13 KB)</option>
+      <option value="68900" selected>The canon page, compressed (69 KB)</option>
+      <option value="212000">A photo (212 KB)</option>
+      <option value="2000000">A PDF manual (2 MB)</option>
+      <option value="4530000">The whole Farmhackbox-peek site (4.5 MB)</option>
+      <option value="100000000">A short video (100 MB)</option>
+      <option value="custom">Another size…</option>
+    </select>
+    <div id="customBox" hidden>
+      <label for="size">Size after compression</label>
+      <div class="pair"><input id="size" type="number" min="0" step="any" value="50"><select id="unit" aria-label="Unit"><option value="1000">KB</option><option value="1000000">MB</option></select></div>
+    </div>
+    <label for="sf">LoRa setting</label>
+    <select id="sf">
+      <option value="7">SF7: fastest, shortest range</option>
+      <option value="8" selected>SF8: what we use</option>
+      <option value="9">SF9</option>
+      <option value="10">SF10</option>
+      <option value="11">SF11</option>
+      <option value="12">SF12: slowest, longest range</option>
+    </select>
+    <label for="hops">Repeaters in between: <output id="hopsV">0</output></label>
+    <input id="hops" type="range" min="0" max="4" value="0">
+    <label for="loss">Packets lost: <output id="lossV">0%</output></label>
+    <input id="loss" type="range" min="0" max="60" step="5" value="0">
+    <label for="share">Radio time you can use</label>
+    <select id="share">
+      <option value="1">All of it</option>
+      <option value="0.5">Half: other traffic on the channel</option>
+      <option value="0.1">10%: busy network, or a legal limit</option>
+      <option value="0.01">1%: legal limit in some regions</option>
+    </select>
+  </form>
+  <div class="out" aria-live="polite">
+    <div>Over LoRa, about</div>
+    <div class="big" id="time"></div>
+    <div class="adv" id="adv"></div>
+    <div class="table"><table>
+      <tbody>
+        <tr><td>Radio speed</td><td class="n" id="rate"></td></tr>
+        <tr><td>Over farm WiFi, assuming 10 Mbps</td><td class="n" id="wifi"></td></tr>
+        <tr><td>LoRa can move in 8 hours overnight</td><td class="n" id="night"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+<section style="max-width:780px;padding:2.5rem 0">
+  <h2>Where these numbers come from</h2>
+  <p>We timed four files of 106 bytes to 10 KB between a laptop and a Raspberry Pi at SF8, with the radios close together. The formula matches all four within 4%: about 5 seconds to connect, then 2.4 kbps, which is 78% of the radio's rated speed.</p>
+  <p><strong>Everything else is an estimate.</strong> We haven't yet timed larger files, other SF settings, repeaters or weak signals. The <a href="index.html#experiments">experiments</a> are meant to check them.</p>
+  <h3>Check your own files</h3>
+  <p>Reticulum compresses files when that helps. Text and web pages often shrink to a quarter or less; photos and PDFs barely change. This measures yours and gives a time for each:</p>
+<div class="cmd"><pre><code>python3 scripts/plan_transfer.py path/to/folder</code></pre></div>
+</section>
+</div>
+<script>
+// Same formula as scripts/plan_transfer.py
+var EFF=0.78, FIXED=1, HAND=13000, $=function(i){return document.getElementById(i)};
+function bps(sf){return sf*(4/5)/(Math.pow(2,sf)/125000)}
+function human(s){return s<90?Math.round(s)+' s':s<5400?Math.round(s/60)+' min':s<172800?(s/3600).toFixed(1)+' h':(s/86400).toFixed(1)+' days'}
+function sz(n){return n>=1e6?(n/1e6).toFixed(1)+' MB':n>=1e3?Math.round(n/1e3)+' KB':Math.round(n)+' bytes'}
+function run(){
+  var custom=$('item').value==='custom'; $('customBox').hidden=!custom;
+  var n=custom?Math.max(0,parseFloat($('size').value)||0)*$('unit').value:+$('item').value;
+  var r=bps(+$('sf').value), hops=+$('hops').value+1, loss=$('loss').value/100, share=+$('share').value;
+  $('hopsV').textContent=hops-1; $('lossV').textContent=$('loss').value+'%';
+  var slow=hops/((1-loss)*share), s=FIXED+(HAND+n*8/EFF)/r*slow, a;
+  if(s<=60) a='<strong>Send it now.</strong> Quick enough to wait for.';
+  else if(s<=900) a='<strong>Fine over LoRa,</strong> if nobody is waiting. It will slow down other traffic while it runs.';
+  else if(s<=28800) a='<strong>Queue it overnight,</strong> or send a short text summary now and the full file later.';
+  else a='<strong>Use WiFi, or carry it.</strong> Send a message by LoRa to say what you need, then pick it up on a USB drive or when a box drives past.';
+  $('adv').innerHTML=a; $('adv').className='adv'+(s>900?' slow':'');
+  $('time').textContent=human(s); $('rate').textContent=(r/1000).toFixed(2)+' kbps';
+  $('wifi').textContent=human(FIXED+n*8/1e7);
+  $('night').textContent=sz(Math.max(0,((28800-FIXED)*r/slow-HAND)*EFF/8));
+}
+document.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',run)});
+run();
+</script>
+</body>
+</html>
