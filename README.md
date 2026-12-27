@@ -1,4 +1,4 @@
-# Farm Hack Boxes, connected with Reticulum
+# Experiments using Reticulum with a Farm Hack Box network
 
 An experiment in linking [Farm Hack Boxes](https://github.com/FarmHack/Farmhackbox-peek)
 across a large farm. Some have internet, some have only WiFi, and some have only LoRa
